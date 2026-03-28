@@ -12,6 +12,14 @@ app.get('/api/health', (_req, res) => res.json({ status: 'ok' }))
 app.use('/api/quote', quoteRoutes)
 app.use('/api/services', serviceRoutes)
 
+app.get('/api/debug-env', (req, res) => {
+    res.json({
+        smtp_email: process.env.SMTP_EMAIL,
+        smtp_password: !!process.env.SMTP_PASSWORD,
+        node_env: process.env.NODE_ENV
+    })
+})
+
 app.use(notFound)
 app.use(errorHandler)
 
